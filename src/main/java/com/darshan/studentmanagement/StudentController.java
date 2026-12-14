@@ -1,7 +1,7 @@
 package com.darshan.studentmanagement;
 
 import com.darshan.studentmanagement.service.StudentService;
-
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -29,7 +29,7 @@ public class StudentController {
 
     // POST - Add student
     @PostMapping
-    public Student addStudent(@RequestBody Student student) {
+    public Student addStudent(@Valid @RequestBody Student student) {
         return studentService.addStudent(student);
     }
 
@@ -37,7 +37,7 @@ public class StudentController {
     @PutMapping("/{id}")
     public Student updateStudent(
             @PathVariable int id,
-            @RequestBody Student student) {
+            @Valid @RequestBody Student student) {
         return studentService.updateStudent(id, student);
     }
 

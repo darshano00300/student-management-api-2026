@@ -1,10 +1,10 @@
-
 package com.darshan.studentmanagement;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.validation.constraints.*;
 
 @Entity
 public class Student {
@@ -13,9 +13,20 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotBlank(message = "Student name is required")
     private String name;
+
+    @NotNull(message = "Age is required")
+    @Min(value = 1, message = "Age must be at least 1")
+    @Max(value = 100, message = "Age cannot exceed 100")
     private Integer age;
+
+    @NotBlank(message = "Course is required")
     private String course;
+
+    @NotNull(message = "Marks are required")
+    @DecimalMin(value = "0.0", message = "Marks cannot be below 0")
+    @DecimalMax(value = "100.0", message = "Marks cannot exceed 100")
     private Double marks;
 
     public Student() {
